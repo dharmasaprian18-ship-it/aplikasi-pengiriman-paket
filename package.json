@@ -1,19 +1,32 @@
 {
-  "name": "kai",
-  "version": "1.0.0",
-  "description": "",
+  "name": "paket-express-backend",
+  "version": "2.0.0",
+  "description": "Backend Paket Express",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "start": "node index.js"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Dharma Saprian",
   "license": "ISC",
-  "type": "module",
   "dependencies": {
-    "express": "^5.2.1",
-    "mysql2": "^3.22.2",
-    "sequelize": "^6.37.8"
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "express-session": "^1.19.0",
+    "helmet": "^8.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.11.0",
+    "multer": "^2.2.0",
+    "mysql2": "^3.22.5",
+    "nodemailer": "^7.0.13",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "socket.io": "^4.8.3",
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

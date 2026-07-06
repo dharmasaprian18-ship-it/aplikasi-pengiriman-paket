@@ -1,65 +1,226 @@
 <!DOCTYPE html>
-    <html lang="id">
-    <head>
-      <meta charset="UTF-8" />
-      <title>Dashboard Kereta</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - PaketExpress</title>
 
-      <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="dashboard.css">
-      <style>
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+}
 
-      </style>
-    </head>
+/* NAVBAR */
+.navbar{
+    background:#ffffff;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
 
-    <body>
-    <nav>
-        <div>Selamat Siang
-            
+.brand{
+    font-size:20px;
+    font-weight:bold;
+    color:#4f46e5;
+}
+
+.menu a{
+    margin-left:15px;
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.menu a:hover{
+    color:#4f46e5;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:30px auto;
+    padding:0 20px;
+}
+
+/* WELCOME */
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom:20px;
+}
+
+.welcome h1{
+    margin:0;
+    font-size:24px;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.stat-box{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.stat-box:hover{
+    transform:translateY(-3px);
+}
+
+.stat-number{
+    font-size:28px;
+    font-weight:bold;
+    color:#4f46e5;
+}
+
+/* ACTIONS */
+.actions{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.action{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    text-decoration:none;
+    color:#333;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.action:hover{
+    background:#4f46e5;
+    color:#fff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .stats,.actions{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="brand">📦 PaketExpress</div>
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/kirim">Kirim</a>
+        <a href="/lacak">Lacak</a>
+        <a href="/logout" id="logoutBtn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card welcome">
+        <h1>Halo, <span id="userName">User</span> 👋</h1>
+        <p>Kelola pengiriman paket kamu dengan mudah</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-number" id="totalPaket">0</div>
+            <p>Total Paket</p>
         </div>
-        
-        
-        <div style="margin-left: auto; display: flex;">
-  
-  <a href="/notifikasi" style="margin-right: 1rem; text-decoration: none; color: black;">
-    Notifikasi
-  </a>
 
-  <a href="/inbox" style="margin-right: 1rem; text-decoration: none; color: black;">
-    Inbox
-  </a>
+        <div class="stat-box">
+            <div class="stat-number" id="dalamProses">0</div>
+            <p>Dalam Proses</p>
+        </div>
 
-  <a href="/login" style="margin-right: 1rem; text-decoration: none; color: black;">
-    Login
-  </a>
+        <div class="stat-box">
+            <div class="stat-number" id="selesai">0</div>
+            <p>Selesai</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Aksi Cepat</h3>
+
+        <div class="actions">
+            <a class="action" href="/kirim">📤 Kirim Paket</a>
+            <a class="action" href="/lacak">🔍 Lacak</a>
+            <a class="action" href="/tarif">💰 Tarif</a>
+            <a class="action" href="/riwayat">📦 Riwayat</a>
+        </div>
+    </div>
 
 </div>
-    </nav>
 
-      <div class="container">
-        <h1>Selamat Datang di Pemesanan Kereta Api</h1>
-        <p>Klik bagian di bawah untuk memulai</p>
+<script>
+function getCookie(name){
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if(parts.length === 2) return parts.pop().split(';').shift();
+}
 
-        <div class="grid">
+const token = getCookie('token');
 
-          <div class="card" onclick="location.href='/routes'">
-            <div class="icon blue">🚆</div>
-            <h3>Lihat Rute</h3>
-            <div class="desc">Browse available train routes</div>
-          </div>
+if(!token){
+    window.location.href = '/login';
+}
 
-          <div class="card" onclick="location.href='/book'">
-            <div class="icon green">📅</div>
-            <h3>Pesan Tiket</h3>
-            <div class="desc">Book your ticket easily</div>
-          </div>
+// USER
+fetch('/profile', {
+    credentials:'include'
+})
+.then(r=>r.json())
+.then(d=>{
+    if(d.success){
+        document.getElementById('userName').innerText = d.data.nama;
+    }
+});
 
-          <div class="card" onclick="location.href='/ticket'">
-            <div class="icon purple">🎫</div>
-            <h3>Lihat Tiket</h3>
-            <div class="desc">Check your tickets</div>
-          </div>
+// PAKET
+fetch('/paket', {
+    credentials:'include'
+})
+.then(r=>r.json())
+.then(d=>{
+    if(d.success && d.data){
+        const p = d.data;
 
-        </div>
-      </div>
-    </body>
-    </html>
+        document.getElementById('totalPaket').innerText = p.length;
+
+        document.getElementById('dalamProses').innerText =
+            p.filter(x =>
+                x.status === 'pending' ||
+                x.status === 'diproses' ||
+                x.status === 'dikirim'
+            ).length;
+
+        document.getElementById('selesai').innerText =
+            p.filter(x => x.status === 'diterima').length;
+    }
+});
+
+// LOGOUT
+document.getElementById('logoutBtn').onclick = async ()=>{
+    await fetch('/logout',{method:'POST',credentials:'include'});
+    window.location.href='/login';
+};
+</script>
+
+</body>
+</html>
